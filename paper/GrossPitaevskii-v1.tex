@@ -1,0 +1,104 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,xcolor,graphicx,hyperref}
+\definecolor{labblue}{HTML}{214761}
+\definecolor{labteal}{HTML}{2D6F73}
+\hypersetup{colorlinks=true,linkcolor=labblue,citecolor=labteal,urlcolor=labteal}
+\setlength{\emergencystretch}{4em}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\draft}{\begin{center}\color{labteal}\fbox{\textbf{PREPRINT --- LeanPool submitted; review pending}}\end{center}}
+
+\hypersetup{pdftitle={A Scalar Gross--Pitaevskii Closure Obstruction in a Reciprocal Cubic Lattice},pdfauthor={Greg D. Partin}}
+\title{\textbf{A Scalar Gross--Pitaevskii Closure Obstruction in a Reciprocal Cubic Lattice}\\[4pt]\large Density-frequency response and unequal native gradient coefficients in Lean 4}
+\author{Greg D. Partin\\Emergent Physics Lab, Los Angeles, California, USA\\
+\href{https://orcid.org/0009-0004-0327-6528}{ORCID 0009-0004-0327-6528}}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\draft
+\begin{abstract}
+For exact homogeneous occupied histories of a reciprocal cubic-lattice action, the principal centered carrier frequency has an action-derived density derivative that vanishes at the radial restoring threshold, with strictly positive density-frequency curvature there. The original coupled linearized rows admit reversible elimination of the regulator coordinates wherever their diagonals are nonzero; the phase and radial gradient responses do not coincide. On the same resolved near-threshold ruler and clock, an independently parametrized scalar Gross--Pitaevskii linearization matches the native sound coefficient but strictly underpredicts the quartic coefficient. For each fixed positive resolved axis wave number, the sufficiently refined live lattice squared frequency exceeds the scalar prediction. A two-gradient linear model recovers the native comparison. This is a specific obstruction for the tested occupied regime and readouts, not a full nonlinear Gross--Pitaevskii derivation or a universal no-go theorem. The exact public Lean 4.37.0 owner build and audit passed; LeanPool PR 1814 was submitted and remained under review at preparation. No downstream acceptance, journal peer review or empirical validation is claimed.
+\end{abstract}
+\noindent\textbf{Keywords:} Gross--Pitaevskii equation; scalar closure; density-frequency response; gradient mismatch; near-threshold scaling; Lean 4.
+\section{Native model and scope}
+We use the unchanged reciprocal two-field cubic lattice action, with $\Psi_i,\chi_i\in\C^3$, six face neighbors of weight 2 and twelve edge neighbors of weight 1. For the set $D$ of these 18 nonzero offsets, write
+\begin{align*}
+(\mathcal L f)_i&=\sum_{v\in D}w_v(f_i-f_{i+v}),&
+\rho_{\Psi,i}&=\norm{\Psi_i}^2,\quad \rho_{\chi,i}=\norm{\chi_i}^2,\\
+W_i&=\chi_i\times\Psi_i,&G_i&=(\mathcal L W)_i,\quad H_i=(\mathcal L\chi)_i .
+\end{align*}
+In native units, with vacuum magnitude 19 and equal kinetic weights, the accelerations are
+\begin{align*}
+ A_{\Psi,i}&=-(\rho_{\Psi,i}+\rho_{\chi,i})\Psi_i
+ -\frac{2}{19^2}G_i\times\overline{\chi_i},\\
+ A_{\chi,i}&=-\left[\rho_{\Psi,i}+\frac{3(\rho_{\chi,i}-361)^5}{19^8}\right]\chi_i
+ -\frac{2}{19^2}\overline{\Psi_i}\times G_i-2H_i.
+\end{align*}
+The centered native update is $q_{n+2}=2q_{n+1}-q_n+h^2 A(q_{n+1})$ for either field. Each result below works in its own explicitly prepared sector of this update, not in arbitrary solutions of the nonlinear action. The formalization is a calculation inside a proposed model; no empirical validation of the model follows.
+
+\section{Action-derived uniform orbit response}
+For homogeneous occupied histories write \(b=|\chi|^2\) and matter density \(\rho=|\Psi|^2\). The stationary regulator balance gives
+\[
+ \rho=3(361-b)^5/19^8,\qquad
+ \cos(h\omega)=1-h^2(\rho+b)/2 .
+\]
+The carrier is measured on its actual positive principal centered phase. Define \(w=15(361-b)^4/19^8\) and \(W=2\sin(h\omega)/h\). Inverting the occupation relation locally and differentiating the actual carrier frequency, the source proves
+\[
+ \frac{d\omega}{d\rho}=\frac{1-w^{-1}}{W}.
+\]
+The derivative is zero at the radial restoring threshold \(w=1\). The theorem \code{density\_\allowbreak frequency\_\allowbreak curvature} gives a strictly positive second density-frequency derivative there, and \code{no\_\allowbreak affine\_\allowbreak density\_\allowbreak frequency\_\allowbreak at\_\allowbreak threshold} rules out an affine law in a neighborhood of that state. The detuned normalized density response defines \(g=\mathrm{scaledCoupling}>0\); this is obtained from the homogeneous branch, not fitted to dispersion.
+
+\section{Two live gradient responses}
+The regulator follows its native dynamics in the spatially varying linearized modes. On the admissible nonzero radial and phase diagonals, the Schur reduction of the live regulator rows is reversible. The same four-coordinate determinant retains the centered temporal coupling. The native phase and radial gradients give independent positive coefficients
+\[
+ \alpha=6\,\mathrm{phaseStiffness}/W_*,\qquad
+ \beta=6\,\mathrm{amplitudeStiffness}/W_* .
+\]
+The regulator adjustment minimizing the native gradient energy differs from the radial shift determined by the homogeneous well. The squared energy difference yields \(0<\alpha<\beta\). Consequently a scalar model with one common gradient coefficient cannot reproduce both measured linear responses under these fixed readouts.
+
+\section{An exact dispersion gap}
+At threshold occupation \(\rho_0\), the usual scalar Gross--Pitaevskii comparison \cite{comparison}, parameterized using the independently derived \(\alpha,g,\rho_0\), gives
+\[
+ \Omega_{\rm scalar}^2=2\alpha\rho_0g\,\xi^2+\alpha^2\xi^4 .
+\]
+The native resolved joint limit instead has
+\[
+ \Omega_{\rm native}^2=2\alpha\rho_0g\,\xi^2+\alpha\beta\xi^4 .
+\]
+The first term agrees exactly; the quartic coefficients differ strictly. In particular,
+\[
+ \Omega_{\rm native}^2-\Omega_{\rm scalar}^2
+ =\alpha(\beta-\alpha)\xi^4>0\quad(\xi\ne0).
+\]
+The source further proves that retuning only the coupling cannot match two distinct positive resolved wave numbers while keeping the independently fixed phase gradient. Positive common clock/ruler rescaling preserves the gap. For each fixed positive resolved \(\xi\), the source's actual periodic modes eventually lie above the scalar prediction as the boxes refine. This is a strong test of the closure in this specific prepared family.
+
+A two-gradient linear model recovers the exact native limiting polynomial:
+\[
+ (\alpha\xi^2)(\beta\xi^2+2g\rho_0).
+\]
+This is not a proof of a full nonlinear two-gradient effective PDE.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.66\linewidth]{GrossPitaevskii-illustration.png}
+\caption{The independently derived sound term is shared, while the native quartic coefficient is larger. Bars use the source report's rounded dimensionless values, not experimental or simulated measurements.}
+\end{figure}
+\section{Scope}
+The result rejects a standard scalar closure under the specified prepared regime, native density/phase observables, and near-threshold ruler/clock. It does not rule out other backgrounds or effective variables, or derive a general nonlinear Gross--Pitaevskii limit. There is no physical calibration or empirical validation. A mathematically certified mismatch is itself the principal finding.
+
+\section{Formal source and reproducibility}
+The exact public owner proof is \href{https://github.com/gpartin/LeanGrossPitaevskiiDerivation/tree/33524ff89b73a29a612d34523403aa634bd8b79f}{revision 33524ff89b73a29a612d34523403aa634bd8b79f}. Its \href{https://github.com/gpartin/LeanGrossPitaevskiiDerivation/actions/runs/52918041607/job/163831227905}{hosted proof workflow} passed. The pinned source contains the mathematical scope, build and declaration audit instructions. The owner mathematical source is unchanged from the earlier proof; current pins use Lean 4.37.0. The downstream \href{https://github.com/LeanPool/lean-pool/pull/1814}{LeanPool PR 1814} was open at manuscript preparation. No downstream acceptance, physics journal peer review or empirical validation is claimed.
+\section*{Declarations}
+AI assistance: ChatGPT and Codex assisted with drafting and formalization. This manuscript and original illustration are licensed CC BY-NC-ND 4.0; the existing software license remains unchanged.
+\begin{thebibliography}{9}
+\bibitem{comparison} Y. Castin, Bose-Einstein Condensates in Atomic Gases: Simple Theoretical Results, Section 6.2.1, Eq. (261), Les Houches lecture notes. \href{https://arxiv.org/pdf/cond-mat/0105058v1#page=74}{Lecture notes}. The squared homogeneous spectrum supplies the independent continuum comparison form.
+\bibitem{native} Greg D. Partin, \href{https://github.com/gpartin/LeanGrossPitaevskiiDerivation/tree/33524ff89b73a29a612d34523403aa634bd8b79f}{exact owner-verified public proof revision}, 2026.
+\end{thebibliography}
+\end{document}

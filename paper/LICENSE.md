@@ -1,0 +1,1 @@
+The preprint, its TeX source and original illustration are licensed CC BY-NC-ND 4.0: https://creativecommons.org/licenses/by-nc-nd/4.0/. The standalone proof source remains under the repository MIT license.
