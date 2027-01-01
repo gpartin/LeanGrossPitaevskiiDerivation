@@ -42,3 +42,5 @@ theorem and a physical calibration are open.
 Run `python verify.py` to build the project and audit the main theorems.
 Within C19Workspace, use the shared cache preflight and pass
 `--packages=.lake/package-overrides.json` to the verifier.
+
+Published preprint v1.0: [DOI 10.5281/zenodo.25856777](https://doi.org/10.5281/zenodo.25856777). See [paper archive and exact proof provenance](paper/README.md).

@@ -1,0 +1,16 @@
+{
+  "id": 25856777,
+  "doi": "10.5281/zenodo.25856777",
+  "title": "A Scalar Gross\u2013Pitaevskii Closure Obstruction in a Reciprocal Cubic Lattice: Density-frequency response and unequal native gradient coefficients in Lean 4",
+  "repo": "LeanGrossPitaevskiiDerivation",
+  "files": {
+    "GrossPitaevskii-v1.pdf": "dd96f2dfc7366848ea0092ef41e2ed87",
+    "GrossPitaevskii-v1.tex": "acb3b1177dd0e1f03b60f6941a3b6b0f",
+    "GrossPitaevskii-illustration.png": "06a685686bd51bb7a97987200fdc3e53"
+  },
+  "url": "https://doi.org/10.5281/zenodo.25856777",
+  "state": "verified_public",
+  "conceptdoi": "10.5281/zenodo.25856776",
+  "license": "cc-by-nc-nd-4.0",
+  "version": "1.0"
+}
