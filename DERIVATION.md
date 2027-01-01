@@ -79,8 +79,10 @@ regulator adjustments to the native gradient energy.
 - The occupation is an invertible local parameter of the homogeneous
   branch. The proof uses exact two-field histories for the nearby
   occupations and the principal phase of their actual discrete carriers.
-  It independently certifies nonzero curvature at the threshold and
-  excludes an affine frequency law on a neighborhood of that state.
+  The coupling is locally the frequency derivative; its derivative at
+  the threshold is positive. Together these facts give positive
+  frequency curvature, and Lean excludes an affine frequency law in
+  a neighborhood of that state.
 - Solving the two live regulator rows is reversible wherever their
   diagonal coefficients are nonzero. The periodic eigenmodes used in the
   earlier Bogoliubov proof satisfy those conditions on sufficiently fine
@@ -100,3 +102,7 @@ A high-precision spot check solved the unscaled native determinant at
 resolved axis wave numbers 0.75, 1.5 and 3 for box sides 129, 513 and
 2049. In each case the native squared frequency exceeded the scalar
 prediction. The theorem proves the asymptotic sign independently.
+
+## Downstream acceptance and exact curvature statement
+
+LeanPool #1814 merged at `7d8657defadd309aec9be5ef4c5b75731d47cc2e` on January 1, 2027 UTC. The maintainer clarified the theorem wording and the Castin continuum comparison citation (Section 6.2.1, equation 261); no owner theorem statements, proof expressions or native dynamics changed. In `ThresholdCurvature.lean`, `density_frequency_curvature` is `HasDerivAt densityCoupling thresholdFrequencyCurvature (occupation (criticalDensity 0))`. The earlier `density_frequency_locally_derivative` proves that the coupling is locally the derivative of `densityFrequency`; the positive curvature theorem additionally supplies positivity. At threshold these combine mathematically into the second-derivative interpretation. The accepted card correctly describes the literal coupling derivative and the paper's historical statement is read using this local derivative identity. The published paper and exact original proof pin remain immutable.
